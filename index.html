@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة انطلاقة الخدمات الطلابية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      const firebaseConfig = {
+        apiKey: "AIzaSyB6czVbgUUiK5mkYISEAWS2NkyydiAn3VE",
+        authDomain: "khdmat-e44b4.firebaseapp.com",
+        projectId: "khdmat-e44b4",
+        storageBucket: "khdmat-e44b4.firebasestorage.app",
+        messagingSenderId: "315008177610",
+        appId: "1:315008177610:web:82af5fdf24e3f6865c2b33",
+        measurementId: "G-7M0DF93048"
+      };
+      const app = initializeApp(firebaseConfig);
+    </script>
+
+    <style>
+        /* 🎨 الألوان الأساسية كما هي */
+        :root { 
+            --main-color: #f5c470; 
+            --text-color: #e0e0e0; 
+            --bg-dark: #0f1115; 
+            --card-bg: #1e2028; 
+            --btn-color: #6ab7ff; 
+            --btn-hover: #ffe07f; 
+            --shadow-color: rgba(0,0,0,0.5); 
+        }
+
+        .theme-gold { --main-color: #f5c470; }
+        .theme-blue { --main-color: #00d4ff; }
+        .theme-red { --main-color: #ff4d4d; }
+        .theme-green { --main-color: #2ecc71; }
+        .theme-purple { --main-color: #9b59b6; }
+        .theme-silver { --main-color: #ecf0f1; }
+
+        body { background-color: var(--bg-dark); color: var(--text-color); font-family: 'Segoe UI', sans-serif; margin: 0; scroll-behavior: smooth; }
+        .gold-text, .main-title { color: var(--main-color); text-shadow: 0 0 10px var(--shadow-color); }
+
+        header {
+            background: rgba(15, 17, 21, 0.95); padding: 15px 5%; border-bottom: 2px solid var(--main-color);
+            position: fixed; width: 100%; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;
+        }
+        .nav-links a { color: var(--main-color); text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 0.9rem; cursor: pointer; }
+
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1559757175-57019616a07b?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover; background-position: center; padding: 0 20px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+
+        /* 🖼️ تعديل قسم المنح - إضافة خلفية ثابتة ومنظمة */
+        #scholarships { 
+            background: linear-gradient(rgba(15, 17, 21, 0.9), rgba(15, 17, 21, 0.9)), url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            padding: 80px 10%;
+        }
+
+        .section-title { text-align: center; color: var(--main-color); font-size: 2rem; margin-bottom: 40px; }
+        
+        /* ضبط الشبكة لمنع تحرك الموقع */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+            align-items: stretch;
+        }
+        
+        /* ضبط الكارت ليصبح ثابت الحجم واحترافي */
+        .s-card { 
+            background: var(--card-bg); 
+            border-radius: 12px; 
+            border: 1px solid #333; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column;
+            transition: 0.3s;
+        }
+        .s-card:hover { transform: translateY(-5px); border-color: var(--main-color); }
+
+        /* ضبط الصور لكي لا تخرب الترتيب */
+        .s-card img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-bottom: 2px solid var(--main-color);
+        }
+
+        .s-info { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+        .btn { background-color: var(--btn-color); color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-weight: bold; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block; margin-top: 10px; }
+        .btn:hover { background-color: var(--btn-hover); color: #000; box-shadow: 0 0 15px var(--btn-hover); }
+
+        .feature-card { background: var(--card-bg); border-radius: 12px; border: 1px solid #333; padding: 30px; text-align: center; transition: 0.3s; }
+        .feature-card i { font-size: 40px; color: var(--main-color); margin-bottom: 15px; }
+
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; z-index: 2000; overflow-y: auto; padding: 20px; box-sizing: border-box; }
+        .modal-content { background: var(--card-bg); max-width: 600px; margin: 50px auto; padding: 30px; border-radius: 15px; border: 1px solid var(--main-color); }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; background: #222; border: 1px solid #444; color: #fff; border-radius: 8px; box-sizing: border-box; }
+
+        footer { background: #050505; padding: 50px 10%; text-align: center; border-top: 2px solid var(--main-color); color: var(--text-color); }
+    </style>
+</head>
+<body class="theme-gold">
+
+<header>
+    <div class="nav-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#why-us">عن المؤسسة</a>
+        <a href="#scholarships">المنح</a>
+        <a href="#contact">تواصل معنا</a>
+        <a onclick="showAdmin()" style="font-size: 0.7rem; opacity: 0.5;">الإدارة</a>
+    </div>
+    <button class="theme-btn" onclick="nextTheme()">الثيم ✨</button>
+</header>
+
+<div class="hero" id="hero">
+    <h1 class="main-title">مؤسسة انطلاقة الخدمات الطلابية</h1>
+    <p>خيارك الأول نحو العالمية.. نرافقك بخطوات واثقة نحو حلمك</p>
+    <div style="margin-top: 20px;">
+        <a href="#scholarships" class="btn">تصفح المنح</a>
+        <a href="https://wa.me/967775406066" class="btn" style="background-color: #25d366;">تواصل معنا (واتساب)</a>
+    </div>
+</div>
+
+<section class="section" id="why-us">
+    <h2 class="section-title">لماذا مؤسسة انطلاقة؟</h2>
+    <div class="grid">
+        <div class="feature-card"><i class="fas fa-award"></i><h3>خبرة في القبولات</h3><p>نمتلك خبرة واسعة في تأمين القبولات في أفضل الجامعات.</p></div>
+        <div class="feature-card"><i class="fas fa-globe"></i><h3>فرص عالمية</h3><p>نغطي منحاً في الصين، أوروبا، ومختلف دول العالم.</p></div>
+        <div class="feature-card"><i class="fas fa-user-check"></i><h3>متابعة حتى القبول</h3><p>فريقنا يتابع ملفك من أول خطوة حتى استلام الإشعار.</p></div>
+    </div>
+</section>
+
+<section class="section" id="scholarships">
+    <h2 class="section-title">المنح الدراسية المتاحة</h2>
+    <div id="scholarshipsGrid" class="grid"></div>
+</section>
+
+<div id="descModal" class="modal">
+    <div class="modal-content">
+        <h2 id="descTitle" class="gold-text">تفاصيل المنحة</h2>
+        <p id="fullDesc" style="line-height: 1.6; color: #ddd;"></p>
+        <button class="btn" onclick="closeDesc()">إغلاق</button>
+    </div>
+</div>
+
+<div id="applyModal" class="modal">
+    <div class="modal-content">
+        <h2 id="mTitle" class="gold-text">التقديم على المنحة</h2>
+        <div id="mReq" style="font-size: 0.9em; margin-bottom: 20px; color: #bbb;"></div>
+        <input type="text" id="pName" placeholder="الاسم الكامل">
+        <input type="text" id="pID" placeholder="رقم الهوية / الجواز">
+        <input type="number" id="pAge" placeholder="العمر">
+        <input type="text" id="pYear" placeholder="السنة الدراسية الحالية">
+        <textarea id="pWhy" rows="4" placeholder="لماذا تستحق هذه المنحة؟"></textarea>
+        <button class="btn" onclick="submitToWa()">إرسال عبر واتساب</button>
+        <button class="btn" style="background-color:gray;" onclick="closeModal()">إغلاق</button>
+    </div>
+</div>
+
+<section id="adminSection" style="display:none; padding: 80px 10%;">
+    <div id="adminLogin" class="modal-content" style="margin:0 auto">
+        <h2 class="gold-text">دخول الإدارة</h2>
+        <input type="email" id="admEmail" placeholder="البريد">
+        <input type="password" id="admPass" placeholder="كلمة المرور">
+        <button class="btn" onclick="doLogin()">دخول</button>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+        <h2 class="gold-text" style="text-align: center;">لوحة التحكم</h2>
+        <div class="modal-content" style="margin:0 auto">
+            <h3 class="gold-text">إضافة منحة</h3>
+            <input type="hidden" id="editIdx" value="-1">
+            <label>ارفق صورة المنحة:</label><input type="file" id="sFile" accept="image/*">
+            <input type="text" id="sName" placeholder="اسم المنحة">
+            <textarea id="sDesc" placeholder="وصف المنحة"></textarea>
+            <textarea id="sReq" placeholder="متطلبات المنحة"></textarea>
+            <button class="btn" onclick="saveScholarship()">حفظ المنحة</button>
+            <button class="btn" style="background-color:gray;" onclick="logout()">خروج</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3 class="gold-text">مؤسسة انطلاقة الخدمات الطلابية</h3>
+    <div class="social-icons" style="margin-bottom: 20px;">
+        <a href="https://wa.me/967775406066"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://t.me/allcountriess"><i class="fab fa-telegram"></i></a>
+        <a href="https://facebook.com/100083227933927"><i class="fab fa-facebook"></i></a>
+    </div>
+    <p>© جميع الحقوق محفوظة - نكتب معك قصة نجاحك القادمة ‏📍 العنوان:
+‏صنعاء – شارع الدائري – جوار جامعة صنعاء القديمة
+‏*🌟 إنطلاقة… نفتح لك أبواب العالم*
+‏*🎓 مع إنطلاقة، حلم الدراسة بالخارج يصبح واقعًا🤝*
+‏#مؤسسة_إنطلاقة </p>
+</footer>
+
+<script>
+    let authData = JSON.parse(localStorage.getItem('entilaqa_auth')) || { email: "aljnwbshbl7@gmail.com", pass: "hammamjeap" };
+    let db = JSON.parse(localStorage.getItem('entilaqa_final')) || [];
+    let currentThemeIdx = 0;
+    const themes = ['theme-gold', 'theme-blue', 'theme-red', 'theme-green', 'theme-purple', 'theme-silver'];
+    let selectedS = null;
+
+    function nextTheme() {
+        document.body.classList.remove(themes[currentThemeIdx]);
+        currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+        document.body.classList.add(themes[currentThemeIdx]);
+    }
+
+    function showAdmin() { document.getElementById('adminSection').style.display = 'block'; window.location.href="#adminSection"; }
+    
+    function doLogin() {
+        if(document.getElementById('admEmail').value === authData.email && document.getElementById('admPass').value === authData.pass) {
+            document.getElementById('adminLogin').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            render();
+        } else alert("بيانات خاطئة");
+    }
+
+    function logout() { document.getElementById('adminLogin').style.display = 'block'; document.getElementById('adminPanel').style.display = 'none'; }
+
+    async function saveScholarship() {
+        const file = document.getElementById('sFile').files[0];
+        let img = "";
+        if (file) img = await new Promise(r => { const reader = new FileReader(); reader.onload = () => r(reader.result); reader.readAsDataURL(file); });
+        const editIdx = parseInt(document.getElementById('editIdx').value);
+        const data = { id: Date.now(), name: document.getElementById('sName').value, desc: document.getElementById('sDesc').value, req: document.getElementById('sReq').value, img: img || (editIdx > -1 ? db[editIdx].img : '') };
+        if (editIdx > -1) db[editIdx] = data; else db.push(data);
+        localStorage.setItem('entilaqa_final', JSON.stringify(db));
+        alert("تم الحفظ");
+        document.getElementById('editIdx').value = "-1";
+        render();
+    }
+
+    function render() {
+        const grid = document.getElementById('scholarshipsGrid');
+        const isAdmin = document.getElementById('adminPanel').style.display === 'block';
+        grid.innerHTML = db.map((s, idx) => `
+            <div class="s-card">
+                <img src="${s.img || 'https://via.placeholder.com/300x200'}">
+                <div class="s-info">
+                    <h3 class="gold-text">${s.name}</h3>
+                    <button class="btn" style="background:#444; font-size: 0.8rem;" onclick="showDesc(${idx})">قراءة مواصفات المنحة</button>
+                    <button class="btn" onclick="openApply(${idx})">سجل الآن</button>
+                    ${isAdmin ? `<div style="margin-top:10px;"><button class="btn" style="font-size:10px; background:#222;" onclick="editS(${idx})">تعديل</button> <button class="btn" style="font-size:10px; background:#a00;" onclick="delS(${idx})">حذف</button></div>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // وظائف الوصف
+    function showDesc(idx) {
+        document.getElementById('descTitle').innerText = db[idx].name;
+        document.getElementById('fullDesc').innerText = db[idx].desc;
+        document.getElementById('descModal').style.display = 'block';
+    }
+    function closeDesc() { document.getElementById('descModal').style.display = 'none'; }
+
+    function editS(idx) { const s = db[idx]; document.getElementById('sName').value = s.name; document.getElementById('sDesc').value = s.desc; document.getElementById('sReq').value = s.req; document.getElementById('editIdx').value = idx; }
+    function delS(idx) { if(confirm("حذف؟")) { db.splice(idx,1); localStorage.setItem('entilaqa_final', JSON.stringify(db)); render(); } }
+    function openApply(idx) { selectedS = db[idx]; document.getElementById('mTitle').innerText = selectedS.name; document.getElementById('mReq').innerText = "المتطلبات: " + selectedS.req; document.getElementById('applyModal').style.display = 'block'; }
+    function closeModal() { document.getElementById('applyModal').style.display = 'none'; }
+    function submitToWa() {
+        const msg = `*طلب تقديم منحة: ${selectedS.name}*\nالاسم: ${document.getElementById('pName').value}\nالهوية: ${document.getElementById('pID').value}\nالعمر: ${document.getElementById('pAge').value}\nالسنة: ${document.getElementById('pYear').value}\nالاستحقاق: ${document.getElementById('pWhy').value}`;
+        window.open(`https://wa.me/967775406066?text=${encodeURIComponent(msg)}`);
+    }
+    window.onload = render;
+</script>
+</body>
+</html>
